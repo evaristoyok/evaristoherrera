@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+import { profile, domains, experience } from '../data/profile';
+import EngineeringLab from '../components/EngineeringLab';
+import SignalField from '../components/SignalField';
+const description = 'Luis Evaristo Herrera — senior software engineer specializing in modern C++, embedded Linux, Go and distributed systems.';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#0a1116" />
+  <meta property="og:title" content="Luis Evaristo Herrera — Senior Software Engineer" />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <title>Luis Evaristo Herrera | Software Engineer</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Luis Evaristo Herrera, home"><span class="monogram">EH<span>.</span></span><span class="wordmark-name">Evaristo Herrera</span></a>
+    <nav aria-label="Main navigation"><a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#lab">Lab</a><a href="#projects">Projects</a></nav>
+    <a class="header-contact" href={`mailto:${profile.email}`}>Contact <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <div class="hero-content">
+        <p class="eyebrow"><span class="signal-dot"></span> Senior software engineer · United States</p>
+        <h1>Software that<br />works <em>under<br />pressure.</em></h1>
+        <p class="intro">I'm Luis Evaristo Herrera. I build reliable software across the stack, from resource-constrained embedded devices to concurrent, distributed backend systems.</p>
+        <div class="hero-actions"><a class="primary" href="#experience">Explore experience <span aria-hidden="true">↓</span></a><a class="secondary" href={profile.github} rel="noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-top"><span>Systems / architecture</span><span>01 — 03</span></div>
+        <SignalField client:visible />
+        <div class="visual-bottom"><span><i></i> EMBEDDED</span><span><i></i> EDGE</span><span><i></i> CLOUD</span></div>
+      </div>
+    </section>
+    <div class="metrics wrap" aria-label="Professional highlights">
+      <div><strong>15+</strong><span>Years in software engineering</span></div>
+      <div><strong>C++ / Go</strong><span>Core engineering languages</span></div>
+      <div><strong>U.S.</strong><span>Permanent resident · No sponsorship</span></div>
+    </div>
+    <section class="section wrap" id="expertise">
+      <div class="section-heading"><p class="eyebrow">01 / Expertise</p><h2>From silicon<br />to services.</h2><p>Three complementary areas of experience, tied together by a systems engineering mindset.</p></div>
+      <div class="domain-grid">{domains.map((domain) => <article class="domain-card"><div class="domain-top"><span>{domain.number}</span><span class="domain-icon" aria-hidden="true">{domain.number === '01' ? '⌘' : domain.number === '02' ? '⇄' : '◉'}</span></div><h3>{domain.title}</h3><p>{domain.description}</p><div class="tags">{domain.tags.map(tag => <span>{tag}</span>)}</div></article>)}</div>
+    </section>
+    <section class="section wrap" id="experience">
+      <div class="section-heading"><p class="eyebrow">02 / Experience</p><h2>Built in<br />the real world.</h2><p>Professional experience across consumer electronics, automotive, industrial software and retail systems.</p></div>
+      <div class="timeline">{experience.map((job) => <article class="timeline-row"><time>{job.date}</time><div><h3>{job.company}</h3><span class="job-role">{job.role}</span></div><p>{job.detail}</p></article>)}</div>
+      <div class="education"><span>Education</span><div><strong>Computer Science Engineer</strong><p>Universidad Autónoma de San Luis Potosí (UASLP) · 2010</p></div></div>
+    </section>
+    <section class="section lab-section wrap" id="lab">
+      <div class="section-heading"><p class="eyebrow">03 / Engineering Lab</p><h2>Don't just<br />read the code.</h2><p>Interactive, original demonstrations of systems concepts. Explore how decisions and constraints affect behavior.</p></div>
+      <EngineeringLab client:visible />
+    </section>
+    <section class="section wrap" id="projects">
+      <div class="section-heading"><p class="eyebrow">04 / Selected project</p><h2>From concept<br />to product.</h2><p>Independent engineering beyond my day-to-day work.</p></div>
+      <article class="project-card"><div class="project-info"><p class="eyebrow">SOAP · Product in development</p><h3>Software for metal building operations.</h3><p>A cross-platform workflow for configuring carports, managing customer orders and generating material estimates. Designed for practical business processes in a specialized industry.</p><div class="tags"><span>Flutter</span><span>Dart</span><span>Supabase</span><span>Cloudflare</span></div></div><div class="project-diagram" aria-label="SOAP workflow: configure, estimate, order"><div class="diagram-stage"><span>01</span> Configure<span>→</span></div><div class="diagram-stage"><span>02</span> Estimate<span>→</span></div><div class="diagram-stage"><span>03</span> Order<span>✓</span></div></div></article>
+    </section>
+    <section class="contact wrap"><p class="eyebrow">Get in touch</p><h2>Let's build something<br />that matters.</h2><a class="primary" href={`mailto:${profile.email}`}>Send an email <span aria-hidden="true">↗</span></a><a class="secondary" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a></section>
+  </main>
+  <footer class="wrap"><span>© {new Date().getFullYear()} Luis Evaristo Herrera</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
