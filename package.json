@@ -1,0 +1,35 @@
+{
+  "name": "evaristo-engineering-portfolio",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "build:wasm": "node scripts/build-wasm.mjs",
+    "test:native": "c++ -std=c++17 native/can.cpp native/can_test.cpp -o /tmp/evaristo-can-test && /tmp/evaristo-can-test"
+  },
+  "type": "module",
+  "dependencies": {
+    "@astrojs/react": "^4.4.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^5.18.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "typescript": "^5.9.3"
+  },
+  "private": true,
+  "overrides": {
+    "@astrojs/language-server": "2.15.4"
+  }
+}

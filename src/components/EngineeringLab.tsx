@@ -1,0 +1,19 @@
+import {useEffect,useState} from 'react';
+import {arbitration,bits,schedule,validCanId} from '../data/simulations';
+
+export default function EngineeringLab(){
+  const [tab,setTab]=useState<'can'|'workers'>('can');
+  const [a,setA]=useState('291'),[b,setB]=useState('801'),[jobs,setJobs]=useState(12),[workers,setWorkers]=useState(3);
+  const [wasm,setWasm]=useState<{run:(a:number,b:number)=>number}|null>(null);
+  useEffect(()=>{let active=true;fetch('/can.wasm').then(async response=>{if(!response.ok)throw new Error('WebAssembly unavailable');const result=await WebAssembly.instantiate(await response.arrayBuffer());const run=result.instance.exports.arbitrate;if(typeof run!=='function')throw new Error('Invalid module');if(active)setWasm({run:run as (a:number,b:number)=>number});}).catch(()=>{});return()=>{active=false;};},[]);
+  const idsValid=a!==''&&b!==''&&validCanId(Number(a))&&validCanId(Number(b));
+  const result=idsValid?(wasm?wasm.run(Number(a),Number(b)):arbitration(Number(a),Number(b))):null;
+  const queue=schedule(jobs,workers,120);
+  return <div className="lab-shell"><div className="lab-tabs" role="tablist" aria-label="Engineering demonstrations">
+    <button id="can-tab" role="tab" aria-selected={tab==='can'} aria-controls="can-panel" onClick={()=>setTab('can')}>CAN bus arbitration</button>
+    <button id="worker-tab" role="tab" aria-selected={tab==='workers'} aria-controls="worker-panel" onClick={()=>setTab('workers')}>Concurrent workers</button></div>
+    {tab==='can'?<div className="lab-body" role="tabpanel" id="can-panel" aria-labelledby="can-tab"><div><h3>Who gets the bus?</h3><p>Two nodes transmit standard 11-bit identifiers at the same time. A dominant zero wins over a recessive one; the lower identifier has priority. Equal IDs cannot be resolved by identifier arbitration alone.</p><div className="lab-controls"><label>Node A · Identifier (decimal)<input type="number" min="0" max="2047" value={a} onChange={e=>setA(e.target.value)}/></label><label>Node B · Identifier (decimal)<input type="number" min="0" max="2047" value={b} onChange={e=>setB(e.target.value)}/></label></div><p>Execution: {wasm?'C++ / WebAssembly':'TypeScript reference implementation'}. Educational model; not a physical bus simulation.</p></div>
+    <div className="lab-result" aria-live="polite"><strong>{result===null?'Enter valid IDs':result===0?'Equal identifiers':`Node ${result===1?'A':'B'} wins arbitration`}</strong><p>{idsValid?`0x${Number(a).toString(16).toUpperCase().padStart(3,'0')} vs 0x${Number(b).toString(16).toUpperCase().padStart(3,'0')}`:'Choose integers between 0 and 2047.'}</p>{idsValid&&[Number(a),Number(b)].map((id,index)=><div key={index}><div className="row-label">NODE {index===0?'A':'B'}</div><div className="bit-row">{bits(id).map((bit,i)=><span key={i} className={bit==='0'?'dominant':''}>{bit}</span>)}</div></div>)}</div></div>
+    :<div className="lab-body" role="tabpanel" id="worker-panel" aria-labelledby="worker-tab"><div><h3>Work in parallel.</h3><p>Explore an idealized worker pool. Every job takes 120 ms; work is assigned to available workers in round-robin order. Real overhead and contention are excluded.</p><div className="lab-controls"><label>Jobs: {jobs}<input type="range" min="1" max="24" value={jobs} onChange={e=>setJobs(Number(e.target.value))}/></label><label>Workers: {workers}<input type="range" min="1" max="6" value={workers} onChange={e=>setWorkers(Number(e.target.value))}/></label></div></div><div className="lab-result" aria-live="polite"><strong>{queue.total} ms simulated</strong><p>Sequential baseline: {jobs*120} ms · Ideal speedup: {(jobs*120/queue.total).toFixed(2)}×</p>{queue.lanes.map((lane,i)=><div key={i} className="worker-row"><span>W{i+1}</span>{lane.map(job=><i key={job.id} title={`Job ${job.id}: ${job.start}–${job.end} ms`} style={{width:`${120/queue.total*82}%`}}/>)}</div>)}</div></div>}
+  </div>;
+}
